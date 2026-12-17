@@ -19,8 +19,8 @@ export const SERVER_MODE =
 const DEVICE_KEY = "habits-device-v1";
 const CLOCK_KEY = "habits-clock-v1";
 const MSG_KEY = "habits-login-msg-v1";
-const RECHECK_MS = 12 * 3_600_000; // re-verify at launch if the last check is older than this
-const BG_THROTTLE_MS = 10 * 60_000;
+const RECHECK_MS = 0; // re-verify at launch if the last check is older than this
+const BG_THROTTLE_MS = 20_000;
 
 const base = () => LICENSE_SERVER_URL.replace(/\/+$/, "");
 
