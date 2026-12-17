@@ -22,6 +22,7 @@ import {
   IS_APK,
   onNativeAlarmTap,
   NATIVE_PERM_EVENT,
+  requestNativeNotifications,
   scheduleNativeAlarm,
   scheduleNativeQuotes,
   scheduleNativeReminder,
@@ -588,6 +589,12 @@ export default function HabitTracker({ initialState, account, startOffline = fal
   useEffect(() => {
     if (IS_APK) void scheduleNativeAlarm(alarm);
   }, [alarm, permTick]);
+  // Android 13+ needs a runtime permission. Ask for it at launch whenever notifications or the alarm are on
+  // (shows the system dialog only if it was never answered); answering rebuilds every schedule via NATIVE_PERM_EVENT.
+  const needsNotifyPerm = notifyOn || Boolean(alarm?.enabled);
+  useEffect(() => {
+    if (IS_APK && needsNotifyPerm) void requestNativeNotifications(false);
+  }, [needsNotifyPerm]);
   const alarmRef = useRef(alarm);
   alarmRef.current = alarm;
   // The app is ringing in-app now → silence the phone's own alarm notifications.
