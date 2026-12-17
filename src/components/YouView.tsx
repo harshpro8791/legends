@@ -22,6 +22,7 @@ import {
   nativeNotifyGranted,
   setIslandMode,
   shareFileNative,
+  permissionGranted,
   testNativeNotification,
   type CutoutInfo,
   type IslandMode,
@@ -55,6 +56,9 @@ export default function YouView({ prefs, level, rank, onToast, onPrefsUpdated, o
 
   useEffect(() => {
     setNotifyStatus((s) => ({ ...s, system: IS_APK ? (nativeNotifyGranted() ? "granted" : "default") : systemPermission() }));
+    if (IS_APK) {
+      void permissionGranted().then((ok) => setNotifyStatus((s) => ({ ...s, system: ok ? "granted" : "denied" })));
+    }
     void isPushSubscribed().then((push) => setNotifyStatus((s) => ({ ...s, push })));
   }, []);
   const fileRef = useRef<HTMLInputElement | null>(null);
