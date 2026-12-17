@@ -117,7 +117,7 @@ export function nativeNotifyGranted(): boolean {
 }
 
 /** The real, current Android permission (the user may change it in system settings any time). */
-async function permissionGranted(): Promise<boolean> {
+export async function permissionGranted(): Promise<boolean> {
   if (!IS_APK) return false;
   try {
     const perm = await (await notifications()).checkPermissions();
